@@ -7,7 +7,7 @@ from django.views.decorators.http import require_http_methods
 from backend.common.http import error, list_response, ok, parse_json
 
 from .models import Resident
-from .services import create_resident, list_residents, serialize_resident, update_resident
+from .services import check_resident_references, create_resident, list_residents, serialize_resident, update_resident
 
 
 @csrf_exempt
@@ -34,6 +34,9 @@ def resident_detail(request, pk):
         return ok(serialize_resident(resident))
 
     if request.method == "DELETE":
+        ref_error = check_resident_references(resident)
+        if ref_error:
+            return error(ref_error)
         resident.delete()
         return ok({"deleted": True})
 

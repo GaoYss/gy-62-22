@@ -1,3 +1,6 @@
+from backend.appointments.models import Appointment
+from backend.visits.models import VisitRecord
+
 from .models import Resident
 
 
@@ -50,3 +53,19 @@ def update_resident(resident, payload):
             setattr(resident, field, payload[field])
     resident.save()
     return resident
+
+
+def check_resident_references(resident):
+    appointments = Appointment.objects.filter(resident=resident)
+    appointment_count = appointments.count()
+    visit_count = VisitRecord.objects.filter(appointment__in=appointments).count()
+
+    messages = []
+    if appointment_count > 0:
+        messages.append(f"{appointment_count} 条预约记录")
+    if visit_count > 0:
+        messages.append(f"{visit_count} 条探视记录")
+
+    if messages:
+        return f"该老人存在关联的{'、'.join(messages)}，无法删除。请先处理相关记录。"
+    return None

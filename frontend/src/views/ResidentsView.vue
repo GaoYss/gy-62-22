@@ -21,6 +21,7 @@
               <th>护理等级</th>
               <th>紧急联系人</th>
               <th>健康备注</th>
+              <th>操作</th>
             </tr>
           </thead>
           <tbody>
@@ -31,6 +32,9 @@
               <td>{{ careText[item.care_level] }}</td>
               <td>{{ item.emergency_contact }} · {{ item.emergency_phone }}</td>
               <td>{{ item.medical_notes || '无' }}</td>
+              <td>
+                <button class="btn-danger" @click="deleteResident(item)">删除</button>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -72,5 +76,16 @@ async function saveResident() {
   Object.assign(form, initialForm)
   message.value = '老人信息已保存'
   await loadResidents()
+}
+
+async function deleteResident(item) {
+  if (!confirm(`确定要删除老人「${item.name}」吗？`)) return
+  try {
+    await residentsApi.remove(item.id)
+    message.value = '老人信息已删除'
+    await loadResidents()
+  } catch (err) {
+    alert(err.message)
+  }
 }
 </script>

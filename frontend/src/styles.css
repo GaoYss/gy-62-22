@@ -191,6 +191,20 @@ textarea {
   cursor: pointer;
 }
 
+.btn-danger {
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  background: #c0392b;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-danger:hover {
+  background: #a93226;
+}
+
 .message {
   color: #2d6a4f;
   font-weight: 700;
